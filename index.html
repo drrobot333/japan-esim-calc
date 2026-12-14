@@ -136,12 +136,12 @@ tr.is-rec td .mini i{background:var(--accent)}
   </div>
   <div class="empty" id="empty" hidden>이 조건에 맞는 요금제가 없어요. 일수를 줄이거나 사용량을 낮춰보세요.</div>
 
-  <p class="foot">2026.12 확인가 · $1=1,322원 · 제휴 수수료가 붙어도 가격은 같아요.</p>
+  <p class="foot">2026.12.14 공식몰 확인가 · $1=1,322원 환산 · 제휴 수수료가 붙어도 가격은 같아요.</p>
 </div>
 
 <script>
 "use strict";
-const AFFILIATE_LINKS = { saily:"", airalo:"", holafly:"" };
+const AFFILIATE_LINKS = { saily:"", airalo:"", holafly:"", dosirak:"", rokebi:"", usimsa:"", maaltalk:"" };
 const RATE = 1322;
 /* 가격 USD, 2026-12 확인값. dataGB null = 무제한, capGB = 하루 빠른 속도 한도 */
 const PLANS = [
@@ -176,7 +176,100 @@ const PLANS = [
   {provider:"holafly", name:"Holafly 무제한", dataGB:null, days:7, price:27.50, capGB:0, hotspotCapGB:1},
   {provider:"holafly", name:"Holafly 무제한", dataGB:null, days:10, price:36.50, capGB:0, hotspotCapGB:1},
   {provider:"holafly", name:"Holafly 무제한", dataGB:null, days:15, price:50.50, capGB:0, hotspotCapGB:1},
-  {provider:"holafly", name:"Holafly 무제한", dataGB:null, days:30, price:73.90, capGB:0, hotspotCapGB:1}
+  {provider:"holafly", name:"Holafly 무제한", dataGB:null, days:30, price:73.90, capGB:0, hotspotCapGB:1},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:0.5, days:3, priceKRW:1400},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:1, days:3, priceKRW:2080},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:2, days:3, priceKRW:3440},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:3, days:3, priceKRW:4600},
+  {provider:"dosirak", name:"도시락eSIM 무제한", dataGB:null, days:3, priceKRW:7920},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:0.5, days:4, priceKRW:2000},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:1, days:4, priceKRW:2560},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:2, days:4, priceKRW:4400},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:3, days:4, priceKRW:6100},
+  {provider:"dosirak", name:"도시락eSIM 무제한", dataGB:null, days:4, priceKRW:10240},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:0.5, days:5, priceKRW:2200},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:1, days:5, priceKRW:3200},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:2, days:5, priceKRW:5280},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:3, days:5, priceKRW:7700},
+  {provider:"dosirak", name:"도시락eSIM 무제한", dataGB:null, days:5, priceKRW:12560},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:0.5, days:7, priceKRW:3300},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:1, days:7, priceKRW:4700},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:2, days:7, priceKRW:8700},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:3, days:7, priceKRW:10600},
+  {provider:"dosirak", name:"도시락eSIM 무제한", dataGB:null, days:7, priceKRW:18700},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:0.5, days:10, priceKRW:4600},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:1, days:10, priceKRW:7000},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:2, days:10, priceKRW:12100},
+  {provider:"dosirak", name:"도시락eSIM", dailyGB:3, days:10, priceKRW:14400},
+  {provider:"dosirak", name:"도시락eSIM 무제한", dataGB:null, days:10, priceKRW:25000},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:0.5, days:3, priceKRW:1700},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:1, days:3, priceKRW:3000},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:2, days:3, priceKRW:4600},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:3, days:3, priceKRW:5900},
+  {provider:"rokebi", name:"로밍도깨비 무제한", dataGB:null, days:3, priceKRW:8600},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:0.5, days:4, priceKRW:2500},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:1, days:4, priceKRW:4100},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:2, days:4, priceKRW:6200},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:3, days:4, priceKRW:7600},
+  {provider:"rokebi", name:"로밍도깨비 무제한", dataGB:null, days:4, priceKRW:11200},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:0.5, days:5, priceKRW:3300},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:1, days:5, priceKRW:5600},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:2, days:5, priceKRW:7900},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:3, days:5, priceKRW:9900},
+  {provider:"rokebi", name:"로밍도깨비 무제한", dataGB:null, days:5, priceKRW:14000},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:0.5, days:7, priceKRW:5100},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:1, days:7, priceKRW:8600},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:2, days:7, priceKRW:13400},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:3, days:7, priceKRW:15900},
+  {provider:"rokebi", name:"로밍도깨비 무제한", dataGB:null, days:7, priceKRW:19000},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:0.5, days:10, priceKRW:6500},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:1, days:10, priceKRW:11600},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:2, days:10, priceKRW:17200},
+  {provider:"rokebi", name:"로밍도깨비", dailyGB:3, days:10, priceKRW:22500},
+  {provider:"usimsa", name:"유심사", dailyGB:0.5, days:3, priceKRW:2900},
+  {provider:"usimsa", name:"유심사", dailyGB:1, days:3, priceKRW:4400},
+  {provider:"usimsa", name:"유심사", dailyGB:2, days:3, priceKRW:5900},
+  {provider:"usimsa", name:"유심사", dailyGB:3, days:3, priceKRW:7000},
+  {provider:"usimsa", name:"유심사 무제한", dataGB:null, days:3, priceKRW:9900},
+  {provider:"usimsa", name:"유심사", dailyGB:0.5, days:4, priceKRW:3600},
+  {provider:"usimsa", name:"유심사", dailyGB:1, days:4, priceKRW:5800},
+  {provider:"usimsa", name:"유심사", dailyGB:2, days:4, priceKRW:7600},
+  {provider:"usimsa", name:"유심사", dailyGB:3, days:4, priceKRW:9100},
+  {provider:"usimsa", name:"유심사 무제한", dataGB:null, days:4, priceKRW:13000},
+  {provider:"usimsa", name:"유심사", dailyGB:0.5, days:5, priceKRW:4300},
+  {provider:"usimsa", name:"유심사", dailyGB:1, days:5, priceKRW:7100},
+  {provider:"usimsa", name:"유심사", dailyGB:2, days:5, priceKRW:9300},
+  {provider:"usimsa", name:"유심사", dailyGB:3, days:5, priceKRW:11200},
+  {provider:"usimsa", name:"유심사 무제한", dataGB:null, days:5, priceKRW:16100},
+  {provider:"usimsa", name:"유심사", dailyGB:0.5, days:7, priceKRW:5700},
+  {provider:"usimsa", name:"유심사", dailyGB:1, days:7, priceKRW:9400},
+  {provider:"usimsa", name:"유심사", dailyGB:2, days:7, priceKRW:12600},
+  {provider:"usimsa", name:"유심사", dailyGB:3, days:7, priceKRW:15000},
+  {provider:"usimsa", name:"유심사 무제한", dataGB:null, days:7, priceKRW:21800},
+  {provider:"usimsa", name:"유심사", dailyGB:0.5, days:10, priceKRW:7200},
+  {provider:"usimsa", name:"유심사", dailyGB:1, days:10, priceKRW:12000},
+  {provider:"usimsa", name:"유심사", dailyGB:2, days:10, priceKRW:16100},
+  {provider:"usimsa", name:"유심사", dailyGB:3, days:10, priceKRW:19300},
+  {provider:"usimsa", name:"유심사 무제한", dataGB:null, days:10, priceKRW:28100},
+  {provider:"maaltalk", name:"말톡", dailyGB:1, days:3, priceKRW:3340},
+  {provider:"maaltalk", name:"말톡", dailyGB:2, days:3, priceKRW:5510},
+  {provider:"maaltalk", name:"말톡", dailyGB:3, days:3, priceKRW:7700},
+  {provider:"maaltalk", name:"말톡 무제한", dataGB:null, days:3, priceKRW:9040},
+  {provider:"maaltalk", name:"말톡", dailyGB:1, days:4, priceKRW:4100},
+  {provider:"maaltalk", name:"말톡", dailyGB:2, days:4, priceKRW:6920},
+  {provider:"maaltalk", name:"말톡", dailyGB:3, days:4, priceKRW:9880},
+  {provider:"maaltalk", name:"말톡", dailyGB:1, days:5, priceKRW:5120},
+  {provider:"maaltalk", name:"말톡", dailyGB:2, days:5, priceKRW:8340},
+  {provider:"maaltalk", name:"말톡", dailyGB:3, days:5, priceKRW:12430},
+  {provider:"maaltalk", name:"말톡 무제한", dataGB:null, days:5, priceKRW:14460},
+  {provider:"maaltalk", name:"말톡", dailyGB:1, days:7, priceKRW:6530},
+  {provider:"maaltalk", name:"말톡", dailyGB:2, days:7, priceKRW:11680},
+  {provider:"maaltalk", name:"말톡", dailyGB:3, days:7, priceKRW:16660},
+  {provider:"maaltalk", name:"말톡 무제한", dataGB:null, days:7, priceKRW:19620},
+  {provider:"maaltalk", name:"말톡", dailyGB:1, days:10, priceKRW:9480},
+  {provider:"maaltalk", name:"말톡", dailyGB:2, days:10, priceKRW:16040},
+  {provider:"maaltalk", name:"말톡", dailyGB:3, days:10, priceKRW:23610},
+  {provider:"maaltalk", name:"말톡 무제한", dataGB:null, days:10, priceKRW:24260},
 ];
 
 const $ = id => document.getElementById(id);
@@ -184,8 +277,11 @@ const daysEl = $("days");
 let gbDay = 0.8;
 
 const fmtUSD = v => "$" + v.toFixed(2);
-const fmtKRW = usd => "약 " + (Math.round(usd * RATE / 10) * 10).toLocaleString("ko-KR") + "원";
-const spec = p => (p.dataGB === null ? "무제한" : p.dataGB + "GB") + " · " + p.days + "일";
+const krwOf = p => p.priceKRW ?? Math.round(p.price * RATE / 10) * 10;
+const fmtKRW = p => krwOf(p).toLocaleString("ko-KR") + "원";
+const fmtMain = p => p.priceKRW ? fmtKRW(p) : fmtUSD(p.price);
+const fmtSub = p => p.priceKRW ? "" : "약 " + fmtKRW(p);
+const spec = p => (p.dailyGB ? "매일 " + p.dailyGB + "GB" : p.dataGB === null ? "무제한" : p.dataGB + "GB") + " · " + p.days + "일";
 function note(p){
   const n = [];
   if (p.dataGB === null) n.push(p.capGB > 0 ? "하루 " + p.capGB + "GB 넘으면 속도 제한" : "속도 제한 기준 비공개");
@@ -210,8 +306,8 @@ function calculate(){
   $("need-max").textContent = scale + "GB";
 
   const matches = PLANS
-    .filter(p => p.days >= days && (p.dataGB === null || p.dataGB >= need))
-    .sort((a,b) => a.price - b.price || a.days - b.days);
+    .filter(p => p.days >= days && (p.dailyGB ? p.dailyGB >= gbDay : p.dataGB === null || p.dataGB >= need))
+    .sort((a,b) => krwOf(a) - krwOf(b) || a.days - b.days);
 
   const recBox = $("rec"), rows = $("plan-rows");
   if (!matches.length){
@@ -223,18 +319,20 @@ function calculate(){
   $("table-count").textContent = matches.length + "개 · 가격순";
 
   const rec = matches[0];
-  const maxPrice = Math.max(...matches.slice(0,10).map(p=>p.price));
-  const dataViz = rec.dataGB === null
+  const maxPrice = Math.max(...matches.slice(0,10).map(p=>krwOf(p)));
+  const dataViz = rec.dailyGB
+    ? '<div class="viz-row"><span>데이터</span><div class="bar-track"><div class="bar-need" style="width:'+(gbDay/rec.dailyGB*100)+'%"></div><div class="bar-left" style="width:'+((rec.dailyGB-gbDay)/rec.dailyGB*100)+'%"></div></div><b>매일 ' + rec.dailyGB + 'GB</b></div>'
+    : rec.dataGB === null
     ? '<div class="viz-row"><span>데이터</span><div class="bar-track"><div class="bar-need" style="width:100%"></div></div><b>무제한</b></div>'
     : '<div class="viz-row"><span>데이터</span><div class="bar-track"><div class="bar-need" style="width:'+(need/rec.dataGB*100)+'%"></div><div class="bar-left" style="width:'+((rec.dataGB-need)/rec.dataGB*100)+'%"></div></div><b>+' + (rec.dataGB-need).toFixed(1) + 'GB</b></div>';
   const priceViz = '<div class="viz-row"><span>가격</span><div class="bar-track"><div class="bar-price rec" style="width:'+(rec.price/maxPrice*100)+'%"></div></div><b>최저</b></div>';
-  const icons = '<div class="spec-icons"><span><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>' + (rec.dataGB===null?"무제한":rec.dataGB+"GB") + '</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' + rec.days + '일</span>' + (rec.capGB>0?'<span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>하루 '+rec.capGB+'GB</span>':"") + '</div>';
+  const icons = '<div class="spec-icons"><span><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>' + (rec.dailyGB?"매일 "+rec.dailyGB+"GB":rec.dataGB===null?"무제한":rec.dataGB+"GB") + '</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' + rec.days + '일</span>' + (rec.capGB>0?'<span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>하루 '+rec.capGB+'GB</span>':"") + '</div>';
 
   recBox.innerHTML =
     '<div class="rec"><div class="rec-tag">추천</div>' +
-    '<div class="rec-name">' + rec.name + (rec.dataGB === null ? "" : " " + rec.dataGB + "GB") + "</div>" +
+    '<div class="rec-name">' + rec.name + (rec.dailyGB ? " 매일 " + rec.dailyGB + "GB" : rec.dataGB === null ? "" : " " + rec.dataGB + "GB") + "</div>" +
     icons +
-    '<div class="rec-price"><b>' + fmtUSD(rec.price) + "</b><span>" + fmtKRW(rec.price) + "</span></div>" +
+    '<div class="rec-price"><b>' + fmtMain(rec) + "</b><span>" + fmtSub(rec) + "</span></div>" +
     '<div class="viz">' + dataViz + priceViz + '</div>' +
     buy(rec, rec.name.split(" ")[0] + "에서 보기", "btn") +
     (AFFILIATE_LINKS[rec.provider] ? "" : '<span class="buy-note">구매 링크는 아직 연결 전이에요.</span>') +
@@ -242,11 +340,11 @@ function calculate(){
 
   rows.innerHTML = matches.slice(0, 10).map((p, i) =>
     "<tr" + (i === 0 ? ' class="is-rec"' : "") + ">" +
-    '<td><span class="plan">' + p.name + (p.dataGB === null ? "" : " " + p.dataGB + "GB") + "</span>" +
+    '<td><span class="plan">' + p.name + (p.dailyGB ? " 매일 " + p.dailyGB + "GB" : p.dataGB === null ? "" : " " + p.dataGB + "GB") + "</span>" +
       (i === 0 ? '<span class="badge">추천</span>' : "") +
       '<span class="note">' + spec(p) + (note(p) ? " · " + note(p) : "") + "</span></td>" +
-    '<td class="num price"><b>' + fmtUSD(p.price) + '</b><span class="note">' + fmtKRW(p.price) + '</span><div class="mini"><i style="width:' + (p.price/Math.max(...matches.slice(0,10).map(q=>q.price))*100) + '%"></i></div></td>' +
-    '<td class="num">' + fmtUSD(p.price / days) + "</td>" +
+    '<td class="num price"><b>' + fmtMain(p) + '</b><span class="note">' + fmtSub(p) + '</span><div class="mini"><i style="width:' + (krwOf(p)/Math.max(...matches.slice(0,10).map(q=>krwOf(q)))*100) + '%"></i></div></td>' +
+    '<td class="num">' + Math.round(krwOf(p)/days).toLocaleString("ko-KR") + "원</td>" +
     "<td>" + buy(p, "보기", "row-link") + "</td></tr>"
   ).join("");
 }
