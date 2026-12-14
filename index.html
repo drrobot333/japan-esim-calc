@@ -64,6 +64,27 @@ tr.is-rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .row-link:hover{border-color:var(--accent);color:var(--accent)}
 .row-link[aria-disabled=true]{color:var(--muted);pointer-events:none;background:var(--soft)}
 .empty{border:1px solid var(--line);border-radius:12px;padding:24px;color:#33413a}
+.bars{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:22px;margin-bottom:6px}
+.bars i{width:6px;border-radius:2px;background:#d5e0d8;display:block}
+.bars i.on{background:var(--accent)}
+.gauge{margin-top:6px}
+.gauge-track{height:10px;background:#e8efe9;border-radius:5px;overflow:hidden;position:relative}
+.gauge-fill{height:100%;background:var(--accent);border-radius:5px;transition:width .25s}
+.gauge-lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.viz{margin:14px 0 16px;display:grid;gap:12px}
+.viz-row{display:grid;grid-template-columns:64px 1fr 76px;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.viz-row b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.bar-track{height:12px;background:#e8efe9;border-radius:6px;overflow:hidden;display:flex}
+.bar-need{background:var(--accent);height:100%}
+.bar-left{background:#bcd8c6;height:100%}
+.bar-price{background:#9db8a7;height:100%;border-radius:6px}
+.bar-price.rec{background:var(--accent)}
+.spec-icons{display:flex;gap:18px;margin-top:8px;color:var(--muted);font-size:14px}
+.spec-icons span{display:inline-flex;align-items:center;gap:6px}
+.spec-icons svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+td .mini{height:6px;background:#e8efe9;border-radius:3px;margin-top:6px;overflow:hidden;max-width:180px}
+td .mini i{display:block;height:100%;background:#9db8a7}
+tr.is-rec td .mini i{background:var(--accent)}
 .foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
 @media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}th,td{padding:11px 10px}.btn{align-self:stretch}}
 </style>
@@ -71,7 +92,7 @@ tr.is-rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <body>
 <div class="wrap">
   <h1>일본 eSIM 계산기</h1>
-  <p class="sub">며칠 가서 얼마나 쓸지만 정하면, 맞는 요금제를 가격순으로 보여줘요.</p>
+  
 
   <div class="top">
     <form class="panel" id="calc" aria-label="eSIM 요금제 계산">
@@ -85,13 +106,15 @@ tr.is-rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <div class="field">
         <span class="lab" id="usage-lab">하루 사용량</span>
         <div class="chips" id="usage-chips" role="group" aria-labelledby="usage-lab">
-          <button type="button" class="chip" data-gb="0.3" aria-pressed="false"><b>가볍게</b><span>0.3GB</span></button>
-          <button type="button" class="chip" data-gb="0.8" aria-pressed="true"><b>보통</b><span>0.8GB</span></button>
-          <button type="button" class="chip" data-gb="1.5" aria-pressed="false"><b>많이</b><span>1.5GB</span></button>
-          <button type="button" class="chip" data-gb="3" aria-pressed="false"><b>아주 많이</b><span>3GB</span></button>
+<button type="button" class="chip" data-gb="0.3" aria-pressed="false" aria-label="하루 0.3GB"><span class="bars"><i class="on" style="height:6px"></i><i class="" style="height:11px"></i><i class="" style="height:16px"></i><i class="" style="height:21px"></i></span><span>0.3GB</span></button>
+<button type="button" class="chip" data-gb="0.8" aria-pressed="true" aria-label="하루 0.8GB"><span class="bars"><i class="on" style="height:6px"></i><i class="on" style="height:11px"></i><i class="" style="height:16px"></i><i class="" style="height:21px"></i></span><span>0.8GB</span></button>
+<button type="button" class="chip" data-gb="1.5" aria-pressed="false" aria-label="하루 1.5GB"><span class="bars"><i class="on" style="height:6px"></i><i class="on" style="height:11px"></i><i class="on" style="height:16px"></i><i class="" style="height:21px"></i></span><span>1.5GB</span></button>
+<button type="button" class="chip" data-gb="3" aria-pressed="false" aria-label="하루 3GB"><span class="bars"><i class="on" style="height:6px"></i><i class="on" style="height:11px"></i><i class="on" style="height:16px"></i><i class="on" style="height:21px"></i></span><span>3GB</span></button>
         </div>
       </div>
-      <p class="need">필요한 데이터 <b id="need-gb">-</b> (여유 20% 포함)</p>
+      <div class="need">필요 <b id="need-gb">-</b>
+        <div class="gauge"><div class="gauge-track"><div class="gauge-fill" id="need-fill"></div></div>
+        <div class="gauge-lab"><span>0</span><span id="need-max"></span></div></div></div>
     </form>
 
     <div id="rec" aria-live="polite"></div>
@@ -113,7 +136,7 @@ tr.is-rec td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   </div>
   <div class="empty" id="empty" hidden>이 조건에 맞는 요금제가 없어요. 일수를 줄이거나 사용량을 낮춰보세요.</div>
 
-  <p class="foot">가격은 2026년 12월 각 회사 일본 요금제 페이지 확인값(달러)이고, 원화는 1달러 1,322원 기준 참고값이에요. 무제한 요금제는 하루 속도 제한이 있을 수 있습니다. 구매 링크가 연결되면 수수료를 받을 수 있지만 가격은 같아요.</p>
+  <p class="foot">2026.12 확인가 · $1=1,322원 · 제휴 수수료가 붙어도 가격은 같아요.</p>
 </div>
 
 <script>
@@ -182,6 +205,9 @@ function calculate(){
   $("days-out").innerHTML = days + "<small>일</small>";
   daysEl.style.setProperty("--fill", ((days - 1) / 29 * 100) + "%");
   $("need-gb").textContent = need.toFixed(1) + "GB";
+  const scale = Math.max(10, Math.ceil(need/10)*10);
+  $("need-fill").style.width = Math.min(100, need/scale*100) + "%";
+  $("need-max").textContent = scale + "GB";
 
   const matches = PLANS
     .filter(p => p.days >= days && (p.dataGB === null || p.dataGB >= need))
@@ -194,19 +220,22 @@ function calculate(){
     return;
   }
   $("table-card").hidden = false; $("empty").hidden = true;
-  $("table-count").textContent = "조건에 맞는 요금제 " + matches.length + "개, 가격순" + (matches.length > 10 ? " (싼 순서로 10개)" : "");
+  $("table-count").textContent = matches.length + "개 · 가격순";
 
   const rec = matches[0];
-  const why = rec.dataGB === null
-    ? "필요한 " + need.toFixed(1) + "GB를 채우는 무제한 중 가장 싸요." + (rec.capGB > 0 ? " 하루 " + rec.capGB + "GB를 넘기면 그날은 속도가 떨어집니다." : "")
-    : "필요한 " + need.toFixed(1) + "GB를 채우는 요금제 중 가장 싸고, " + (rec.dataGB - need).toFixed(1) + "GB쯤 남아요.";
+  const maxPrice = Math.max(...matches.slice(0,10).map(p=>p.price));
+  const dataViz = rec.dataGB === null
+    ? '<div class="viz-row"><span>데이터</span><div class="bar-track"><div class="bar-need" style="width:100%"></div></div><b>무제한</b></div>'
+    : '<div class="viz-row"><span>데이터</span><div class="bar-track"><div class="bar-need" style="width:'+(need/rec.dataGB*100)+'%"></div><div class="bar-left" style="width:'+((rec.dataGB-need)/rec.dataGB*100)+'%"></div></div><b>+' + (rec.dataGB-need).toFixed(1) + 'GB</b></div>';
+  const priceViz = '<div class="viz-row"><span>가격</span><div class="bar-track"><div class="bar-price rec" style="width:'+(rec.price/maxPrice*100)+'%"></div></div><b>최저</b></div>';
+  const icons = '<div class="spec-icons"><span><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>' + (rec.dataGB===null?"무제한":rec.dataGB+"GB") + '</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' + rec.days + '일</span>' + (rec.capGB>0?'<span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>하루 '+rec.capGB+'GB</span>':"") + '</div>';
 
   recBox.innerHTML =
     '<div class="rec"><div class="rec-tag">추천</div>' +
     '<div class="rec-name">' + rec.name + (rec.dataGB === null ? "" : " " + rec.dataGB + "GB") + "</div>" +
-    '<div class="rec-spec">' + spec(rec) + (note(rec) ? " · " + note(rec) : "") + "</div>" +
+    icons +
     '<div class="rec-price"><b>' + fmtUSD(rec.price) + "</b><span>" + fmtKRW(rec.price) + "</span></div>" +
-    '<p class="rec-why">' + why + "</p>" +
+    '<div class="viz">' + dataViz + priceViz + '</div>' +
     buy(rec, rec.name.split(" ")[0] + "에서 보기", "btn") +
     (AFFILIATE_LINKS[rec.provider] ? "" : '<span class="buy-note">구매 링크는 아직 연결 전이에요.</span>') +
     "</div>";
@@ -216,7 +245,7 @@ function calculate(){
     '<td><span class="plan">' + p.name + (p.dataGB === null ? "" : " " + p.dataGB + "GB") + "</span>" +
       (i === 0 ? '<span class="badge">추천</span>' : "") +
       '<span class="note">' + spec(p) + (note(p) ? " · " + note(p) : "") + "</span></td>" +
-    '<td class="num price"><b>' + fmtUSD(p.price) + '</b><span class="note">' + fmtKRW(p.price) + "</span></td>" +
+    '<td class="num price"><b>' + fmtUSD(p.price) + '</b><span class="note">' + fmtKRW(p.price) + '</span><div class="mini"><i style="width:' + (p.price/Math.max(...matches.slice(0,10).map(q=>q.price))*100) + '%"></i></div></td>' +
     '<td class="num">' + fmtUSD(p.price / days) + "</td>" +
     "<td>" + buy(p, "보기", "row-link") + "</td></tr>"
   ).join("");
