@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drrobot333.github.io/japan-esim-calc/sitemap.xml

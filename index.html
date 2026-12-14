@@ -3,9 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>일본 eSIM 계산기</title>
-<meta name="description" content="여행 일수와 하루 사용량만 넣으면 맞는 일본 eSIM 요금제를 가격순으로 보여줍니다.">
+<title>일본 eSIM 계산기 | 일수·사용량 넣으면 가격순 비교</title>
+<meta name="description" content="여행 일수와 하루 사용량만 넣으면 맞는 일본 eSIM 요금제를 국내·해외 업체 함께 가격순으로 보여줍니다.">
+<link rel="canonical" href="https://drrobot333.github.io/japan-esim-calc/">
 <meta name="theme-color" content="#0e5c46">
+<meta property="og:type" content="website">
+<meta property="og:title" content="일본 eSIM 계산기">
+<meta property="og:description" content="일수와 사용량만 넣으면 맞는 요금제를 가격순으로">
+<meta property="og:url" content="https://drrobot333.github.io/japan-esim-calc/">
+<meta property="og:image" content="https://drrobot333.github.io/japan-esim-calc/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"일본 eSIM 계산기","url":"https://drrobot333.github.io/japan-esim-calc/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<!-- AdSense 승인 후: 아래 스크립트 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX를 실제 게시자 ID로 교체하세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e5c46'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='700' fill='white' text-anchor='middle' font-family='sans-serif'%3Ee%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -86,6 +99,10 @@ td .mini{height:6px;background:#e8efe9;border-radius:3px;margin-top:6px;overflow
 td .mini i{display:block;height:100%;background:#9db8a7}
 tr.is-rec td .mini i{background:var(--accent)}
 .foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.site-nav{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.site-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.site-nav a:hover{color:var(--accent);text-decoration:underline}
+.ad-slot{display:none}
 @media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}th,td{padding:11px 10px}.btn{align-self:stretch}}
 </style>
 </head>
@@ -136,7 +153,15 @@ tr.is-rec td .mini i{background:var(--accent)}
   </div>
   <div class="empty" id="empty" hidden>이 조건에 맞는 요금제가 없어요. 일수를 줄이거나 사용량을 낮춰보세요.</div>
 
+  <!-- AdSense 승인 후 활성화: 슬롯 ID를 넣고 display를 해제하세요. 승인 전 비표시. -->
+  <div class="ad-slot" data-ad-slot="calc-bottom" aria-hidden="true"></div>
+
   <p class="foot">2026.12.14 공식몰 확인가 · $1=1,322원 환산 · 제휴 수수료가 붙어도 가격은 같아요.</p>
+  <nav class="site-nav" aria-label="사이트 안내">
+    <a href="guide.html">고르는 법</a>
+    <a href="about.html">소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </nav>
 </div>
 
 <script>

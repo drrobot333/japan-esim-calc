@@ -60,8 +60,33 @@ Saily Affiliate는 $100 문턱 때문에 후순위.
 어느 쪽이든 가입은 사용자가 직접 해야 하고, 가입 후 링크를
 `index.html`의 `AFFILIATE_LINKS`에 넣으면 된다.
 
+## 광고 수익(AdSense) 준비 상태
+
+수익 구조를 제휴에서 광고로 전환하기로 함. 신청 자체는 하지 않았고,
+승인에 필요한 것만 갖춰둔 상태.
+
+- `guide.html` SEO 설명 콘텐츠 (매일형·총량형·무제한, 사용량 가늠, 속도 제한)
+- `about.html` 소개·추천 기준·수익 고지, `privacy.html` 개인정보처리방침
+  (AdSense 쿠키·맞춤 광고 해제 방법 포함)
+- 메타/OG/canonical/JSON-LD, `og.png`(1200×630), `robots.txt`, `sitemap.xml`
+- `ads.txt` 자리: 승인 후 주석 풀고 `pub-XXXXXXXXXXXXXXXX` 교체
+- 광고 슬롯 자리: index 하단 `calc-bottom`, guide 하단 `guide-bottom`.
+  `.ad-slot{display:none}`이라 승인 전에는 보이지 않음. 승인 후
+  index head의 AdSense 스크립트 주석 해제 + 슬롯 코드 삽입 + display 해제
+
+### 신청 전 확인할 것 (사용자 몫)
+
+- AdSense 신청은 본인 계정으로 직접. 사이트 소유 확인 코드 삽입이 필요하면
+  head에 넣어주면 됨
+- github.io 하위 도메인은 AdSense 심사에서 불리할 수 있음. 자체 도메인
+  (연 1~2만원) 연결을 권장. 도메인 정해지면 canonical·sitemap·robots의
+  URL을 새 도메인으로 교체할 것
+- 콘텐츠가 계산기+글 1개라 심사 통과가 보장되지 않음. 글 추가(지역별·
+  기간별 사용량 가이드 등)가 승인 확률을 올림
+- 승인 후: ads.txt 게시자 ID 교체, 광고 슬롯 활성화, 개인정보처리방침의
+  "게재할 계획" 문구를 현재형으로 수정
+
 ## 배포 전 할 일
 
-- 제휴 가입 후 링크 연결, 제휴 고지 문구 유지
 - 가격 재확인 (요금제는 자주 바뀜). PLANS 배열만 고치면 됨
-- 도구 사이트에 얹을 때 canonical, OG 이미지 추가
+- 제휴 링크는 자리만 유지 (광고가 주 수익, 제휴는 보조)
